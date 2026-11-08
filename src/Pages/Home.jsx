@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, memo } from "react"
+﻿import React, { useState, useEffect, useCallback, memo } from "react"
 import { Helmet } from "react-helmet-async"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
 import AOS from 'aos'
@@ -82,7 +82,7 @@ const WORDS = ["16 Years Old Front-End Developer", "2 Years Experience"];
 const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
 const SOCIAL_LINKS = [
   { icon: Github, link: "https://github.com/VidiWebDev", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/vidi-septian", label: "LinkedIn Profile" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/vidi-septian-hadiwibowo-686bb6449/", label: "LinkedIn Profile" },
   { icon: Instagram, link: "https://www.instagram.com/vditian_/", label: "Instagram Profile" }
 ];
 
@@ -158,8 +158,8 @@ const Home = () => {
              "jobTitle": "Frontend Developer",
              "url": "https://vidi-septian-hadiwibowo.com",
              "sameAs": [
-               "https://github.com/vidi-septian",
-               "https://www.linkedin.com/in/vidi-septian",
+               "https://github.com/VidiWebDev",
+               "https://www.linkedin.com/in/vidi-septian-hadiwibowo-686bb6449/",
                "https://drive.google.com/file/d/1goNR6dj9qyHZXe6z9tSFMWdZjpekptxf/view?usp=drive_link"
              ]
            }
