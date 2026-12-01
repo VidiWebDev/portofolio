@@ -1,84 +1,49 @@
-import React, { useEffect, useState, memo, useMemo } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import React, { useEffect, useState, memo, useMemo } from "react";
+import { FileText, Code, ArrowUpRight } from "lucide-react";
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 // Memoized Components
 const Header = memo(() => (
   <div className="text-center lg:mb-8 mb-2 px-[5%]">
-    <div className="inline-block relative group">
-      <h2 
-        className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] to-[#F97316]" 
-        data-aos="zoom-in-up"
-        data-aos-duration="600"
-      >
-        About Me
-      </h2>
-    </div>
-    <p 
-      className="mt-2 text-gray-400 max-w-2xl mx-auto text-base sm:text-lg flex items-center justify-center gap-2"
+    <h2
+      className="heading-serif text-4xl md:text-5xl font-bold text-[#7F011F] leading-[1.2]"
       data-aos="zoom-in-up"
-      data-aos-duration="800"
+      data-aos-duration="600"
     >
-      <Sparkles className="w-5 h-5 text-orange-400" />
-      Transforming ideas into digital experiences
-      <Sparkles className="w-5 h-5 text-orange-400" />
-    </p>
+      Tentang Saya
+    </h2>
   </div>
 ));
 
 const ProfileImage = memo(() => (
   <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
-    <div 
-      className="relative group" 
+    <div
+      className="relative group"
       data-aos="fade-up"
       data-aos-duration="1000"
     >
-      {/* Optimized gradient backgrounds with reduced complexity for mobile */}
-      <div className="absolute -inset-6 opacity-[25%] z-0 hidden sm:block">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FF6B00] via-orange-500 to-[#F97316] rounded-full blur-2xl animate-spin-slower" />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#FF6B00] via-[#F97316] to-[#FFA500] rounded-full blur-2xl animate-pulse-slow opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-orange-600 via-orange-400 to-orange-200 rounded-full blur-2xl animate-float opacity-50" />
-      </div>
-
-      <div className="relative">
-        <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-[0_0_40px_rgba(255,107,0,0.3)] transform transition-all duration-700 group-hover:scale-105">
-          <div className="absolute inset-0 border-4 border-white/20 rounded-full z-20 transition-all duration-700 group-hover:border-white/40 group-hover:scale-105" />
-          
-          {/* Optimized overlay effects - disabled on mobile */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-10 transition-opacity duration-700 group-hover:opacity-0 hidden sm:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-orange-500/20 via-transparent to-orange-300/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
-          
-          <img
-            src="/Photo.jpeg"
-            alt="Profile"
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
-            loading="lazy"
-          />
-
-          {/* Advanced hover effects - desktop only */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 z-20 hidden sm:block">
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-white/10 to-transparent transform translate-y-full group-hover:-translate-y-full transition-transform duration-1000 delay-100" />
-            <div className="absolute inset-0 rounded-full border-8 border-white/10 scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow" />
-          </div>
-        </div>
+      <div className="relative w-72 h-72 sm:w-80 sm:h-80 overflow-hidden border-2 border-[#7F011F] transform transition-all duration-700 group-hover:scale-105">
+        <img
+          src="/Photo.jpeg"
+          alt="Profile"
+          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>
 ));
 
-const StatCard = memo(({ icon: Icon, color, value, label, description, animation }) => (
-  <div data-aos={animation} data-aos-duration={1300} className="relative group">
-    <div className="relative z-10 bg-gray-900/50 backdrop-blur-lg rounded-2xl p-6 border border-white/10 overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col justify-between">
-      <div className={`absolute -z-10 inset-0 bg-gradient-to-br ${color} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}></div>
-      
+const StatCard = memo(({ value, label, description }) => (
+  <div data-aos="fade-up" data-aos-duration={1300} className="relative group">
+    <div className="relative z-10 card p-6 overflow-hidden transition-all duration-300 h-full flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
-        <div className="w-16 h-16 rounded-full flex items-center justify-center bg-white/10 transition-transform group-hover:rotate-6">
-          <Icon className="w-8 h-8 text-white" />
+        <div className="w-16 h-16 flex items-center justify-center border-2 border-[#7F011F] transition-transform group-hover:rotate-6">
+          <Code className="w-8 h-8 text-[#7F011F]" />
         </div>
-        <span 
-          className="text-4xl font-bold text-white"
+        <span
+          className="heading-serif text-4xl font-bold text-[#7F011F]"
           data-aos="fade-up-left"
           data-aos-duration="1500"
           data-aos-anchor-placement="top-bottom"
@@ -86,10 +51,9 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
           {value}
         </span>
       </div>
-
       <div>
-        <p 
-          className="text-sm uppercase tracking-wider text-gray-300 mb-2"
+        <p
+          className="text-sm uppercase tracking-wider text-[#2B1418] mb-2"
           data-aos="fade-up"
           data-aos-duration="800"
           data-aos-anchor-placement="top-bottom"
@@ -97,15 +61,15 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
           {label}
         </p>
         <div className="flex items-center justify-between">
-          <p 
-            className="text-xs text-gray-400"
+          <p
+            className="text-xs text-[#2B1418]"
             data-aos="fade-up"
             data-aos-duration="1000"
             data-aos-anchor-placement="top-bottom"
           >
             {description}
           </p>
-          <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
+          <ArrowUpRight className="w-4 h-4 text-[#7F011F] group-hover:text-[#2B1418] transition-colors" />
         </div>
       </div>
     </div>
@@ -113,18 +77,15 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 ));
 
 const AboutPage = () => {
-  // Memoized calculations
   const [stats, setStats] = useState({
     totalProjects: 0,
-    totalCertificates: 0,
     YearExperience: 0,
   });
 
   useEffect(() => {
     const updateStats = () => {
       const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-      const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
-      
+
       const startDate = new Date("2024-11-01");
       const today = new Date();
       const experience = today.getFullYear() - startDate.getFullYear() -
@@ -132,8 +93,7 @@ const AboutPage = () => {
 
       setStats({
         totalProjects: storedProjects.length,
-        totalCertificates: storedCertificates.length,
-        YearExperience: experience
+        YearExperience: experience,
       });
     };
 
@@ -148,19 +108,15 @@ const AboutPage = () => {
     };
   }, []);
 
-  const { totalProjects, totalCertificates, YearExperience } = stats;
-
-  // Optimized AOS initialization
   useEffect(() => {
     const initAOS = () => {
       AOS.init({
-        once: false, 
+        once: false,
       });
     };
 
     initAOS();
-    
-    // Debounced resize handler
+
     let resizeTimer;
     const handleResize = () => {
       clearTimeout(resizeTimer);
@@ -174,57 +130,38 @@ const AboutPage = () => {
     };
   }, []);
 
-  // Memoized stats data
+  const { totalProjects, YearExperience } = stats;
+
   const statsData = useMemo(() => [
     {
-      icon: Code,
-      color: "from-[#FF6B00] to-[#F97316]",
       value: totalProjects,
-      label: "Total Projects",
-      description: "Innovative web solutions crafted",
+      label: "Proyek Selesai",
+      description: "Proyek nyata yang telah diselesaikan",
       animation: "fade-right",
     },
     {
-      icon: Award,
-      color: "from-[#F97316] to-[#FF6B00]",
-      value: totalCertificates,
-      label: "Certificates",
-      description: "Professional skills validated",
-      animation: "fade-up",
-    },
-    {
-      icon: Globe,
-      color: "from-[#FF6B00] to-[#F97316]",
       value: YearExperience,
-      label: "Years of Experience",
-      description: "Continuous learning journey",
+      label: "Tahun Pengalaman",
+      description: "Pengalaman nyata membangun web",
       animation: "fade-left",
     },
-  ], [totalProjects, totalCertificates, YearExperience]);
+  ], [totalProjects, YearExperience]);
 
   return (
     <div
-      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" 
-      id="About"
-     itemScope
-  itemType="https://schema.org/Person"
-
+      className="h-auto pb-[10%] px-[5%] sm:px-[5%] lg:px-[10%] mt-10" id="About"
     >
       <Header />
 
       <div className="w-full mx-auto pt-8 sm:pt-12 relative">
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="space-y-6 text-center lg:text-left">
-            <h2 
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold"
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#7F011F]"
               data-aos="fade-right"
               data-aos-duration="1000"
             >
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] to-[#F97316]">
-                Hello, I'm
-              </span>
-              <span 
-                className="block mt-2 text-gray-200"
+              <span className="block mt-2 text-[#2B1418]"
                 data-aos="fade-right"
                 data-aos-duration="1300"
                 itemProp="name"
@@ -232,56 +169,33 @@ const AboutPage = () => {
                 Vidi Septian Hadiwibowo
               </span>
             </h2>
-            
-            <p 
-              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
+
+            <p
+              className="text-base sm:text-lg lg:text-xl leading-relaxed text-justify pb-4 sm:pb-0 text-[#2B1418]"
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-        Saya adalah Front-End Developer berusia 16 tahun dengan 2 tahun pengalaman.
-Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
-                  </p>
-
-               {/* Quote Section */}
-      <div 
-        className="relative bg-gradient-to-br from-[#FF6B00]/5 via-transparent to-[#F97316]/5 border border-gradient-to-r border-[#FF6B00]/30 rounded-2xl p-4 my-6 backdrop-blur-md shadow-2xl overflow-hidden"
-        data-aos="fade-up"
-        data-aos-duration="1700"
-      >
-        {/* Floating orbs background */}
-        <div className="absolute top-2 right-4 w-16 h-16 bg-gradient-to-r from-[#FF6B00]/20 to-[#F97316]/20 rounded-full blur-xl"></div>
-        <div className="absolute -bottom-4 -left-2 w-12 h-12 bg-gradient-to-r from-[#F97316]/20 to-[#FF6B00]/20 rounded-full blur-lg"></div>
-        
-        {/* Quote icon */}
-        <div className="absolute top-3 left-4 text-[#FF6B00] opacity-30">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
-          </svg>
-        </div>
-        
-        <blockquote className="text-gray-300 text-center lg:text-left italic font-medium text-sm relative z-10 pl-6">
-          "Leveraging AI as a professional tool, not a replacement."
-        </blockquote>
-      </div>
+              Saya adalah Front-End Developer berusia 16 tahun dengan 2 tahun pengalaman. Saya berfokus pada pembuatan antarmuka web yang cepat, fungsional, dan rapi untuk kebutuhan bisnis maupun produk digital.
+            </p>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
               <a href="https://drive.google.com/file/d/1goNR6dj9qyHZXe6z9tSFMWdZjpekptxf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="w-full lg:w-auto">
-              <button 
-                data-aos="fade-up"
-                data-aos-duration="800"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#FF6B00] to-[#F97316] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl "
-              >
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Download CV
-              </button>
+                <button
+                  data-aos="fade-up"
+                  data-aos-duration="800"
+                  className="btn-primary w-full lg:w-auto sm:px-6 py-3 text-center font-medium transition-all duration-300 hover:scale-[1.02] flex items-center justify-center lg:justify-start gap-2"
+                >
+                  <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> Unduh CV
+                </button>
               </a>
               <a href="#Portofolio" className="w-full lg:w-auto">
-              <button 
-                data-aos="fade-up"
-                data-aos-duration="1000"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#F97316]/50 text-[#F97316] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#F97316]/10 "
-              >
-                <Code className="w-4 h-4 sm:w-5 sm:h-5" /> View Projects
-              </button>
+                <button
+                  data-aos="fade-up"
+                  data-aos-duration="1000"
+                  className="btn-outline w-full lg:w-auto sm:px-6 py-3 text-center font-medium transition-all duration-300 hover:scale-[1.02] flex items-center justify-center lg:justify-start gap-2"
+                >
+                  <Code className="w-4 h-4 sm:w-5 sm:h-5" /> Lihat Proyek
+                </button>
               </a>
             </div>
           </div>
@@ -290,9 +204,9 @@ Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupay
         </div>
 
         <a href="#Portofolio">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 cursor-pointer">
-            {statsData.map((stat) => (
-              <StatCard key={stat.label} {...stat} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16 cursor-pointer">
+            {statsData.map((stat, i) => (
+              <StatCard key={i} {...stat} />
             ))}
           </div>
         </a>
@@ -302,18 +216,6 @@ Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupay
         @keyframes float {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(-20px); }
-        }
-        @keyframes spin-slower {
-          to { transform: rotate(360deg); }
-        }
-        .animate-bounce-slow {
-          animation: bounce 3s infinite;
-        }
-        .animate-pulse-slow {
-          animation: pulse 3s infinite;
-        }
-        .animate-spin-slower {
-          animation: spin-slower 8s linear infinite;
         }
       `}</style>
     </div>
