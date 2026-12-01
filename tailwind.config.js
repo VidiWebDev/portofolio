@@ -5,10 +5,9 @@ export default {
 		extend: {
 			colors: {
 				brand: {
-					DEFAULT: '#7F011F',
-					cream: '#F5EBD0',
-					dark: '#2B1418',
-					accent: '#EDE0BE',
+					DEFAULT: '#FF6B00',
+					light: '#F97316',
+					dark: '#EA580C',
 				},
 			},
 			backdropBlur: {

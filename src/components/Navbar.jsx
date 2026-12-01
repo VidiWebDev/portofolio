@@ -5,12 +5,12 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("Home");
-
+    
     const navItems = [
-        { href: "#Home", label: "Beranda" },
-        { href: "#About", label: "Tentang" },
+        { href: "#Home", label: "Home" },
+        { href: "#About", label: "About" },
         { href: "#Portofolio", label: "Portofolio" },
-        { href: "#Contact", label: "Kontak" },
+        { href: "#Contact", label: "Contact" },
     ];
 
     useEffect(() => {
@@ -29,8 +29,8 @@ const Navbar = () => {
             }).filter(Boolean);
 
             const currentPosition = window.scrollY;
-            const active = sections.find(section =>
-                currentPosition >= section.offset &&
+            const active = sections.find(section => 
+                currentPosition >= section.offset && 
                 currentPosition < section.offset + section.height
             );
 
@@ -45,15 +45,20 @@ const Navbar = () => {
     }, []);
 
     useEffect(() => {
-        document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = 'unset';
+        }
     }, [isOpen]);
 
     const scrollToSection = (e, href) => {
         e.preventDefault();
         const section = document.querySelector(href);
         if (section) {
+            const top = section.offsetTop - 100;
             window.scrollTo({
-                top: section.offsetTop - 100,
+                top: top,
                 behavior: "smooth"
             });
         }
@@ -62,33 +67,35 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+            className={`fixed w-full top-0 z-50 transition-all duration-500 ${
                 isOpen
-                    ? "bg-[#F5EBD0] border-b-2 border-[#7F011F]"
+                    ? "bg-[#0a0a00]"
                     : scrolled
-                    ? "bg-[#F5EBD0] border-b-2 border-[#7F011F]"
+                    ? "bg-[#0a0a00]/50 backdrop-blur-xl"
                     : "bg-transparent"
             }`}
         >
             <div className="mx-auto px-[5%] sm:px-[5%] lg:px-[10%]">
                 <div className="flex items-center justify-between h-16">
+                    {/* Logo */}
                     <div className="flex-shrink-0">
                         <a
                             href="#Home"
                             onClick={(e) => scrollToSection(e, "#Home")}
-                            className="hidden md:block text-xl font-bold text-[#7F011F]"
+                            className="hidden md:block text-xl font-bold bg-gradient-to-r from-[#FF6B00] to-[#F97316] bg-clip-text text-transparent"
                         >
-                            VSH
+                            Vidi Septian Hadiwibowo
                         </a>
                         <a
                             href="#Home"
                             onClick={(e) => scrollToSection(e, "#Home")}
-                            className="md:hidden text-xl font-bold text-[#7F011F]"
+                            className="md:hidden text-xl font-bold bg-gradient-to-r from-[#FF6B00] to-[#F97316] bg-clip-text text-transparent"
                         >
                             VSH
                         </a>
                     </div>
-
+        
+                    {/* Desktop Navigation */}
                     <div className="hidden md:block">
                         <div className="ml-8 flex items-center space-x-8">
                             {navItems.map((item) => (
@@ -101,14 +108,14 @@ const Navbar = () => {
                                     <span
                                         className={`relative z-10 transition-colors duration-300 ${
                                             activeSection === item.href.substring(1)
-                                                ? "text-[#7F011F] font-bold"
-                                                : "text-[#2B1418] group-hover:text-[#7F011F]"
+                                                ? "bg-gradient-to-r from-[#FF6B00] to-[#F97316] bg-clip-text text-transparent font-semibold"
+                                                : "text-[#e2d3fd] group-hover:text-white"
                                         }`}
                                     >
                                         {item.label}
                                     </span>
                                     <span
-                                        className={`absolute bottom-0 left-0 w-full h-0.5 bg-[#7F011F] transform origin-left transition-transform duration-300 ${
+                                        className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#FF6B00] to-[#F97316] transform origin-left transition-transform duration-300 ${
                                             activeSection === item.href.substring(1)
                                                 ? "scale-x-100"
                                                 : "scale-x-0 group-hover:scale-x-100"
@@ -118,11 +125,12 @@ const Navbar = () => {
                             ))}
                         </div>
                     </div>
-
+        
+                    {/* Mobile Menu Button */}
                     <div className="md:hidden">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className={`relative p-2 text-[#7F011F] transition-transform duration-300 ${
+                            className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
                                 isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"
                             }`}
                         >
@@ -135,7 +143,8 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
-
+        
+            {/* Mobile Menu */}
             <div
                 className={`md:hidden transition-all duration-300 ease-in-out ${
                     isOpen
@@ -151,8 +160,8 @@ const Navbar = () => {
                             onClick={(e) => scrollToSection(e, item.href)}
                             className={`block px-4 py-3 text-lg font-medium transition-all duration-300 ease ${
                                 activeSection === item.href.substring(1)
-                                    ? "text-[#7F011F] font-bold"
-                                    : "text-[#2B1418] hover:text-[#7F011F]"
+                                    ? "bg-gradient-to-r from-[#FF6B00] to-[#F97316] bg-clip-text text-transparent font-semibold"
+                                    : "text-[#e2d3fd] hover:text-white"
                             }`}
                             style={{
                                 transitionDelay: `${index * 100}ms`,

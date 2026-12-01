@@ -2,16 +2,17 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#F5EBD0] border-t-2 border-[#7F011F] py-6">
-      <div className="text-center">
-        <span className="block text-sm text-[#2B1418]">
+    <footer>
+      <center>
+        <hr className="my-3 border-gray-400 opacity-15 sm:mx-auto lg:my-6 text-center" />
+        <span className="block text-sm pb-4 text-gray-500 text-center dark:text-gray-400">
           © {currentYear}{" "}
-          <span className="font-bold text-[#7F011F]">
-            Vidi Septian Hadiwibowo
-          </span>
-          . Hak Cipta Dilindungi.
+          <a href="https://vidi-septian-hadiwibowo.vercel.app" className="hover:underline">
+            VSH™
+          </a>
+          . All Rights Reserved.
         </span>
-      </div>
+      </center>
     </footer>
   );
 };
